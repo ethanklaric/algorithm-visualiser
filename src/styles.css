@@ -1,1 +1,123 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-base: var(--base);
+  --color-compare: var(--compare);
+  --color-complete: var(--complete);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --rust-50: oklch(97.1% 0.019 38);
+  --rust-100: oklch(93.6% 0.0431 38);
+  --rust-200: oklch(87.6% 0.0875 38);
+  --rust-300: oklch(80.6% 0.1118 38);
+  --rust-400: oklch(72.3% 0.1248 38);
+  --rust-500: oklch(63.7% 0.13 38);
+  --rust-600: oklch(55% 0.1261 38);
+  --rust-700: oklch(46.6% 0.1144 38);
+  --rust-800: oklch(38.2% 0.0962 38);
+  --rust-900: oklch(30.1% 0.0728 38);
+  --rust-950: oklch(23.6% 0.0598 38);
+
+  --brick-50: oklch(97.1% 0.0184 25);
+  --brick-100: oklch(93.6% 0.0419 25);
+  --brick-200: oklch(87.6% 0.0816 25);
+  --brick-300: oklch(80.6% 0.1032 25);
+  --brick-400: oklch(72.3% 0.1152 25);
+  --brick-500: oklch(63.7% 0.12 25);
+  --brick-600: oklch(55% 0.1164 25);
+  --brick-700: oklch(46.6% 0.1056 25);
+  --brick-800: oklch(38.2% 0.0888 25);
+  --brick-900: oklch(30.1% 0.0672 25);
+  --brick-950: oklch(23.6% 0.0552 25);
+
+  --ochre-50: oklch(97.1% 0.0264 70);
+  --ochre-100: oklch(93.6% 0.0495 70);
+  --ochre-200: oklch(87.6% 0.0748 70);
+  --ochre-300: oklch(80.6% 0.0946 70);
+  --ochre-400: oklch(72.3% 0.1056 70);
+  --ochre-500: oklch(63.7% 0.11 70);
+  --ochre-600: oklch(55% 0.1067 70);
+  --ochre-700: oklch(46.6% 0.0968 70);
+  --ochre-800: oklch(38.2% 0.0814 70);
+  --ochre-900: oklch(30.1% 0.0616 70);
+  --ochre-950: oklch(23.6% 0.0506 70);
+
+  --umber-50: oklch(97.1% 0.0205 50);
+  --umber-100: oklch(93.6% 0.0315 50);
+  --umber-200: oklch(87.6% 0.0476 50);
+  --umber-300: oklch(80.6% 0.0602 50);
+  --umber-400: oklch(72.3% 0.0672 50);
+  --umber-500: oklch(63.7% 0.07 50);
+  --umber-600: oklch(55% 0.0679 50);
+  --umber-700: oklch(46.6% 0.0616 50);
+  --umber-800: oklch(38.2% 0.0518 50);
+  --umber-900: oklch(30.1% 0.0392 50);
+  --umber-950: oklch(23.6% 0.0322 50);
+
+  --linen-50: oklch(97.1% 0.0064 60);
+  --linen-100: oklch(93.6% 0.009 60);
+  --linen-200: oklch(87.6% 0.0136 60);
+  --linen-300: oklch(80.6% 0.0172 60);
+  --linen-400: oklch(72.3% 0.0192 60);
+  --linen-500: oklch(63.7% 0.02 60);
+  --linen-600: oklch(55% 0.0194 60);
+  --linen-700: oklch(46.6% 0.0176 60);
+  --linen-800: oklch(38.2% 0.0148 60);
+  --linen-900: oklch(30.1% 0.0112 60);
+  --linen-950: oklch(23.6% 0.0092 60);
+}
+
+:root {
+  color-scheme: light;
+
+  --background: var(--linen-50);
+  --foreground: var(--umber-900);
+
+  --card: var(--linen-100);
+  --card-foreground: var(--umber-900);
+
+  --primary: var(--brick-700);
+  --primary-hover: var(--brick-600);
+  --primary-foreground: var(--linen-50);
+
+  --secondary: var(--ochre-200);
+  --secondary-foreground: var(--umber-900);
+
+  --muted: var(--linen-200);
+  --muted-foreground: var(--umber-600);
+
+  --accent: var(--rust-200);
+  --accent-foreground: var(--rust-900);
+
+  --base: var(--linen-300);
+  --compare: var(--ochre-300);
+  --complete: var(--rust-500);
+
+  --border: var(--linen-300);
+  --input: var(--linen-300);
+  --ring: var(--brick-500);
+}
