@@ -2,6 +2,7 @@ name: Deploy
 on:
   push:
     branches: [main]
+  pull_request:
 
 permissions:
   contents: read
@@ -24,6 +25,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
