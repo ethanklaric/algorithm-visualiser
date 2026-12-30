@@ -26,7 +26,7 @@ export function ArrayBars({
   };
 
   return (
-    <div className="flex h-80 items-end gap-0.5">
+    <div className="flex h-80 items-end gap-0.5 w-full">
       {values.map((value, index) => (
         <div
           key={index}
