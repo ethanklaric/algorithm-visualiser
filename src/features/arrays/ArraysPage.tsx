@@ -8,6 +8,7 @@ import { apply, initialState } from "../../core/array/apply";
 import { usePlayback } from "../../hooks/usePlayback";
 import { PlaybackControls } from "../../components/PlaybackControls";
 import { SORT_ALGORITHMS } from "../../core/array/algorithms";
+import { PseudocodePanel } from "../../components/PseudocodePanel";
 
 export function ArraysPage() {
   const [values, setValues] = useState(() => randomArray(ARRAY_SIZE.default));
@@ -20,6 +21,8 @@ export function ArraysPage() {
 
   const playback = usePlayback(trace, trace.steps.length);
   const state = stateAt(trace, playback.position);
+
+  const activeLine = trace.steps[playback.position - 1]?.line;
 
   return (
     <section className="mt-6 space-y-4 flex flex-col items-center p-4">
@@ -39,6 +42,7 @@ export function ArraysPage() {
         sorted={state.sorted}
       />
       <PlaybackControls playback={playback} />
+      <PseudocodePanel lines={algorithm.pseudocode} activeLine={activeLine} />
     </section>
   );
 }
