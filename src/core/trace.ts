@@ -27,8 +27,9 @@ export function stateAt<State, Step>(
   trace: Trace<State, Step>,
   position: number,
 ): State {
-  const checkpoint = Math.floor(position / CHECKPOINT_INTERVAL);
+  const safe = Math.min(trace.steps.length, Math.max(0, position));
+  const checkpoint = Math.floor(safe / CHECKPOINT_INTERVAL);
   return trace.steps
-    .slice(checkpoint * CHECKPOINT_INTERVAL, position)
+    .slice(checkpoint * CHECKPOINT_INTERVAL, safe)
     .reduce(trace.apply, trace.checkpoints[checkpoint]!);
 }
