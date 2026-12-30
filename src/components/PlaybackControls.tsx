@@ -1,8 +1,6 @@
 import { PLAYBACK_SPEED } from "../config/limits";
 import { usePlayback } from "../hooks/usePlayback";
 
-const BUTTON = "";
-
 export function PlaybackControls({
   playback,
 }: {
@@ -12,10 +10,10 @@ export function PlaybackControls({
     playback;
 
   return (
-    <div className="">
+    <div className="space-y-2 w-4/5">
       <input
         type="range"
-        className=""
+        className="w-full accent-primary"
         min={0}
         max={length}
         value={position}
@@ -23,36 +21,36 @@ export function PlaybackControls({
       />
 
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={BUTTON} onClick={() => seek(0)}>
+        <button type="button" className="btn" onClick={() => seek(0)}>
           Reset
         </button>
         <button
           type="button"
-          className={BUTTON}
+          className="btn"
           onClick={() => seek(position - 1)}
         >
           Back
         </button>
-        <button type="button" className={BUTTON} onClick={toggle}>
+        <button type="button" className="btn" onClick={toggle}>
           {isPlaying ? "Pause" : " Play"}
         </button>
         <button
           type="button"
-          className={BUTTON}
+          className="btn"
           onClick={() => seek(position + 1)}
         >
           Forward
         </button>
 
-        <span className="">
+        <span className="text-muted-foreground">
           Step {position} of {length}
         </span>
 
-        <label className="">
+        <label className="flex items-center gap-2 ml-auto">
           Speed: {speed}/s
           <input
             type="range"
-            className=""
+            className="accent-primary"
             min={PLAYBACK_SPEED.min}
             max={PLAYBACK_SPEED.max}
             value={speed}
