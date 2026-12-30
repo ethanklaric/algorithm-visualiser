@@ -2,6 +2,7 @@ export type ArrayStep = { line: number } & (
   | { type: "compare"; i: number; j: number }
   | { type: "swap"; i: number; j: number }
   | { type: "sorted"; i: number }
+  | { type: "write"; i: number; value: number }
   | { type: "done"; found?: number }
 );
 

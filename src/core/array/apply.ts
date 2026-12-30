@@ -18,6 +18,12 @@ export function apply(state: ArrayState, step: ArrayStep): ArrayState {
     case "sorted":
       return { ...state, comparing: [], sorted: [...state.sorted, step.i] };
 
+    case "write": {
+      const values = [...state.values];
+      values[step.i] = step.value;
+      return { ...state, values, comparing: [step.i] };
+    }
+
     case "done":
       return { ...state, comparing: [] };
   }
