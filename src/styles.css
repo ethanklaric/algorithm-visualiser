@@ -29,6 +29,12 @@
   --color-ring: var(--ring);
 }
 
+@layer components {
+  .btn {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover hover:cursor-pointer rounded px-3 py-1;
+  }
+}
+
 :root {
   --rust-50: oklch(97.1% 0.019 38);
   --rust-100: oklch(93.6% 0.0431 38);

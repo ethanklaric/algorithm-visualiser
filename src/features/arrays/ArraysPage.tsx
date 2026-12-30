@@ -5,29 +5,33 @@ import { ArrayControls } from "./ArrayControls";
 import { ArrayBars } from "./ArrayBars";
 import { record, stateAt } from "../../core/trace";
 import { apply, initialState } from "../../core/array/apply";
-import { bubbleSort } from "../../core/array/algorithms/bubbleSort";
 import { usePlayback } from "../../hooks/usePlayback";
 import { PlaybackControls } from "../../components/PlaybackControls";
+import { SORT_ALGORITHMS } from "../../core/array/algorithms";
 
 export function ArraysPage() {
   const [values, setValues] = useState(() => randomArray(ARRAY_SIZE.default));
 
+  const [algorithm, setAlgorithm] = useState(SORT_ALGORITHMS[0]!);
   const trace = useMemo(
-    () => record(initialState(values), bubbleSort.run(values), apply),
-    [values],
+    () => record(initialState(values), algorithm.run(values), apply),
+    [values, algorithm],
   );
 
   const playback = usePlayback(trace, trace.steps.length);
   const state = stateAt(trace, playback.position);
 
   return (
-    <section className="mt-6 space-y-4">
+    <section className="mt-6 space-y-4 flex flex-col items-center p-4">
       <ArrayControls
         size={values.length}
         onSizeChange={(size) =>
           setValues((current) => resizeArray(current, size))
         }
         onRandomise={() => setValues(randomArray(values.length))}
+
+        algorithm={algorithm}
+        setAlgorithm={setAlgorithm}
       />
       <ArrayBars
         values={state.values}
